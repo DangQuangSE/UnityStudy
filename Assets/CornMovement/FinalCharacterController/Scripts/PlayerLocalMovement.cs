@@ -12,7 +12,7 @@ namespace CornMovement.FinalCharacterController
         public PlayerControls PlayerControls { get; private set; }
         public Vector2 MovementInput { get; private set; }
         public Vector2 LookInput { get; private set; }
-
+        public bool JumpPressed { get; private set; }
         private void OnEnable()
         {
             PlayerControls = new PlayerControls();
@@ -25,9 +25,13 @@ namespace CornMovement.FinalCharacterController
             PlayerControls.PlayerMovement.Disable();
             PlayerControls.PlayerMovement.RemoveCallbacks(this);
         }
+        private void LateUpdate()
+        {
+            JumpPressed = false;
+        }
         public void OnMovement(InputAction.CallbackContext context)
         {
-            MovementInput = context.ReadValue<Vector2>();   
+            MovementInput = context.ReadValue<Vector2>();
             print(MovementInput);
         }
 
@@ -41,10 +45,17 @@ namespace CornMovement.FinalCharacterController
             if (context.performed)
             {
                 SprintToggleOn = holdToSprint || !SprintToggleOn;
-            }else if (context.canceled)
-            {
-                SprintToggleOn = !holdToSprint && SprintToggleOn;   
             }
+            else if (context.canceled)
+            {
+                SprintToggleOn = !holdToSprint && SprintToggleOn;
+            }
+        }
+
+        public void OnJump(InputAction.CallbackContext context)
+        {
+            if (!context.performed) return;
+            JumpPressed = true;
         }
     }
 }

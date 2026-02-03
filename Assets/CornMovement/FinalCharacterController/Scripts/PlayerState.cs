@@ -9,6 +9,13 @@ namespace CornMovement.FinalCharacterController
         {
             CurrentplayerMovementState = newState;
         }
+        public bool IsGroundedState()
+        {
+            return CurrentplayerMovementState == PlayerMovementState.Idling ||
+                   CurrentplayerMovementState == PlayerMovementState.Walking ||
+                   CurrentplayerMovementState == PlayerMovementState.Running ||
+                   CurrentplayerMovementState == PlayerMovementState.Sprinting;
+        }
     }
     public enum PlayerMovementState
     {

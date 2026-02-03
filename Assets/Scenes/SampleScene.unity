@@ -1794,9 +1794,17 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 7836364478275676787, guid: d7aa0409c88da9344b3ef47d716dd815, type: 3}
+      propertyPath: m_SkinWidth
+      value: 0.0001
+      objectReference: {fileID: 0}
     - target: {fileID: 7880671206158658295, guid: d7aa0409c88da9344b3ef47d716dd815, type: 3}
       propertyPath: drag
       value: 15
+      objectReference: {fileID: 0}
+    - target: {fileID: 7880671206158658295, guid: d7aa0409c88da9344b3ef47d716dd815, type: 3}
+      propertyPath: jumpSpeed
+      value: 5
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
